@@ -7,6 +7,11 @@ interface AIResponse {
     completeness?: number;
     suggestions?: string[];
     answer?: string;
+    intents?: string[];
+    categories?: Array<{
+      name: string;
+      subcategories: string[];
+    }>;
   };
   error?: string;
 }
@@ -28,13 +33,20 @@ export async function generateQAPairs(
     const processedText = text.slice(0, options.maxLength);
     const responseStyle = options.style === 'concise' ? 'brief' : 'detailed';
 
+    // Generate answer based on style
+    const answer = responseStyle === 'brief' 
+      ? processedText.split('.')[0] // Just first sentence for concise
+      : processedText || "Our product offers seamless integration, real-time analytics, and customizable dashboards. Key features include automated reporting, user management, and advanced security measures.";
+
     const dummyQA: QAPair = {
       id: `qa_${Date.now()}`,
       question: "What are the key features of our product?",
-      answer: processedText || "Our product offers seamless integration, real-time analytics, and customizable dashboards. Key features include automated reporting, user management, and advanced security measures.",
+      answer,
       category: "Product",
       subcategory: "Features",
       intent: "Product Information",
+      description: "Key features and capabilities of the product",
+      status: "draft"
     };
 
     return {

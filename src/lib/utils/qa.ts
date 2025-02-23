@@ -52,8 +52,9 @@ export function formatQAPairForExport(
     subcategory?: string;
     intent?: string;
     evaluation?: {
-      score: number;
-      feedback?: string;
+      accuracy: number;
+      completeness: number;
+      quality_score: number;
     };
     createdAt?: string;
     updatedAt?: string;

@@ -13,7 +13,7 @@ interface Message {
   role: "user" | "assistant"
   content: string
   feedback?: {
-    rating: number
+    rating: number | undefined
     comment?: string
   }
 }
@@ -22,6 +22,7 @@ export default function ChatPlayground() {
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState("")
   const [isLoading, setIsLoading] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(false)
   const [currentPlayingId, setCurrentPlayingId] = useState<string | null>(null)
   const [showFeedback, setShowFeedback] = useState<string | null>(null)
   const [feedbackComment, setFeedbackComment] = useState("")
@@ -108,7 +109,13 @@ export default function ChatPlayground() {
   const submitFeedback = (messageId: string) => {
     setMessages(prev => prev.map(msg => 
       msg.id === messageId 
-        ? { ...msg, feedback: { ...msg.feedback, comment: feedbackComment } }
+        ? { 
+            ...msg, 
+            feedback: { 
+              rating: msg.feedback?.rating,
+              comment: feedbackComment 
+            } 
+          }
         : msg
     ))
     setShowFeedback(null)
@@ -141,7 +148,7 @@ export default function ChatPlayground() {
                       variant="ghost"
                       size="icon"
                       onClick={() => {
-                        if (currentPlayingId === message.id) {
+                        if (isPlaying && currentPlayingId === message.id) {
                           stopPlaying()
                         } else {
                           playResponse(message.content, message.id)
@@ -149,7 +156,7 @@ export default function ChatPlayground() {
                       }}
                       className="h-8 w-8"
                     >
-                      {currentPlayingId === message.id ? (
+                      {isPlaying && currentPlayingId === message.id ? (
                         <StopCircle className="h-4 w-4" />
                       ) : (
                         <Volume2 className="h-4 w-4" />

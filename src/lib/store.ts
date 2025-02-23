@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-interface FileData {
+export interface FileData {
   id: string;
   name: string;
   size: number;
@@ -23,6 +23,11 @@ export type QAPair = {
     accuracy: number;
     completeness: number;
     relevance: number;
+  };
+  evaluation?: {
+    accuracy: number;
+    completeness: number;
+    manual_score?: 'needs_improvement' | 'acceptable' | 'excellent';
   };
   status: 'draft' | 'reviewing' | 'approved' | 'rejected';
 };

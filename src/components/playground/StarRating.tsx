@@ -5,10 +5,11 @@ import { Star } from "lucide-react"
 
 interface StarRatingProps {
   onRate: (rating: number) => void
+  initialRating?: number
 }
 
-export function StarRating({ onRate }: StarRatingProps) {
-  const [rating, setRating] = useState(0)
+export function StarRating({ onRate, initialRating = 0 }: StarRatingProps) {
+  const [rating, setRating] = useState(initialRating)
   const [hover, setHover] = useState(0)
 
   return (
