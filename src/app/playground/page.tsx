@@ -195,6 +195,11 @@ export default function PlaygroundPage() {
                               <StarRating 
                                 onRate={(rating) => {
                                   setShowFeedback(message.id)
+                                  setMessages(prev => prev.map(msg => 
+                                    msg.id === message.id 
+                                      ? { ...msg, feedback: { ...msg.feedback, rating } }
+                                      : msg
+                                  ))
                                 }}
                               />
                             </div>

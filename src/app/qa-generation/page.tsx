@@ -98,9 +98,7 @@ interface QAPair {
 export default function QAGenerationPage() {
   const { processingStatus } = useStore()
   const [selectedModel, setSelectedModel] = useState('gpt-4-mini')
-  const [goal, setGoal] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('all')
   const [showMetrics, setShowMetrics] = useState(false)
   const [showTTS, setShowTTS] = useState(false)
   const [showDescription, setShowDescription] = useState(false)
@@ -143,11 +141,7 @@ export default function QAGenerationPage() {
     return `QA-${setId}-${timestamp}-${sequence}`
   }
 
-  // Function to get the next available sequence number for a set
-  const getNextSequence = (setId: string) => {
-    const setQAs = dummyQAPairs.filter(qa => qa.setId === setId)
-    return setQAs.length + 1
-  }
+
 
   // Extended dummy data (20 items) with enhanced ID system
   const dummyQAPairs: QAPair[] = Array(20).fill(null).map((_, index) => ({

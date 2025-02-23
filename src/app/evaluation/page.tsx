@@ -517,7 +517,7 @@ export default function EvaluationPage() {
                 </TabsContent>
                 <TabsContent value="history">
                   <div className="space-y-4">
-                    {evaluationData[0]?.history.map((event, index) => (
+                    {evaluationData[0]?.history?.map((event, index) => (
                       <div key={index} className="flex items-start gap-4 p-4 rounded-lg border">
                         <div className="flex-1">
                           <div className="flex items-center gap-2">
