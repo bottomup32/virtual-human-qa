@@ -5,12 +5,17 @@ import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { StarRating } from "@/components/playground/StarRating"
-import { Volume2, StopCircle, Send } from "lucide-react"
+import { Volume2, StopCircle, Send, Mic, Loader2 } from "lucide-react"
+import { Textarea } from "@/components/ui/textarea"
 
 interface Message {
   id: string
   role: "user" | "assistant"
   content: string
+  feedback?: {
+    rating: number
+    comment?: string
+  }
 }
 
 export default function ChatPlayground() {
@@ -19,6 +24,8 @@ export default function ChatPlayground() {
   const [isLoading, setIsLoading] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentPlayingId, setCurrentPlayingId] = useState<string | null>(null)
+  const [showFeedback, setShowFeedback] = useState<string | null>(null)
+  const [feedbackComment, setFeedbackComment] = useState("")
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -35,8 +42,10 @@ export default function ChatPlayground() {
     setIsLoading(true)
 
     try {
-      // TODO: Implement actual Q&A DB query here
-      const response = "This is a sample response from the Q&A system."
+      // TODO: Q&A DB 쿼리 구현
+      // 실제 구현시 아래와 같은 형태로 DB 쿼리 필요:
+      // const response = await queryQADatabase(input)
+      const response = "이것은 Q&A DB에서 가져온 샘플 응답입니다. 실제 구현시에는 데이터베이스에서 가져온 응답으로 대체됩니다."
       
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -46,22 +55,23 @@ export default function ChatPlayground() {
 
       setMessages(prev => [...prev, assistantMessage])
     } catch (error) {
-      console.error("Error getting response:", error)
+      console.error("Error querying Q&A DB:", error)
     } finally {
       setIsLoading(false)
     }
   }
 
   const playResponse = (text: string, messageId: string) => {
-    // 현재 재생 중인 음성이 있다면 중지
     window.speechSynthesis.cancel()
     
     const utterance = new SpeechSynthesisUtterance(text)
-    
-    // 한국어 음성으로 설정
     utterance.lang = 'ko-KR'
     
-    // 이벤트 핸들러 설정
+    // 음성 속성 설정
+    utterance.rate = 1.0  // 속도
+    utterance.pitch = 1.0 // 음높이
+    utterance.volume = 1.0 // 볼륨
+    
     utterance.onstart = () => {
       setIsPlaying(true)
       setCurrentPlayingId(messageId)
@@ -75,6 +85,7 @@ export default function ChatPlayground() {
     utterance.onerror = () => {
       setIsPlaying(false)
       setCurrentPlayingId(null)
+      console.error("TTS Error")
     }
 
     window.speechSynthesis.speak(utterance)
@@ -86,8 +97,28 @@ export default function ChatPlayground() {
     setCurrentPlayingId(null)
   }
 
+  const handleFeedback = (messageId: string, rating: number) => {
+    setMessages(prev => prev.map(msg => 
+      msg.id === messageId 
+        ? { ...msg, feedback: { ...msg.feedback, rating } }
+        : msg
+    ))
+    setShowFeedback(messageId)
+  }
+
+  const submitFeedback = (messageId: string) => {
+    setMessages(prev => prev.map(msg => 
+      msg.id === messageId 
+        ? { ...msg, feedback: { ...msg.feedback, comment: feedbackComment } }
+        : msg
+    ))
+    setShowFeedback(null)
+    setFeedbackComment("")
+    // TODO: 피드백 데이터 저장 구현
+  }
+
   return (
-    <Card className="p-6 bg-background border">
+    <Card className="p-6">
       <div className="flex flex-col h-[600px]">
         <div className="flex-1 overflow-y-auto mb-4 space-y-4">
           {messages.map((message) => (
@@ -108,7 +139,7 @@ export default function ChatPlayground() {
                   <p className="flex-1">{message.content}</p>
                   {message.role === "assistant" && (
                     <Button
-                      variant={currentPlayingId === message.id ? "secondary" : "outline"}
+                      variant="ghost"
                       size="icon"
                       onClick={() => {
                         if (currentPlayingId === message.id) {
@@ -117,7 +148,7 @@ export default function ChatPlayground() {
                           playResponse(message.content, message.id)
                         }
                       }}
-                      className="h-8 w-8 shrink-0"
+                      className="h-8 w-8"
                     >
                       {currentPlayingId === message.id ? (
                         <StopCircle className="h-4 w-4" />
@@ -128,9 +159,30 @@ export default function ChatPlayground() {
                   )}
                 </div>
                 {message.role === "assistant" && (
-                  <div className="mt-2 border-t pt-2">
-                    <StarRating onRate={(rating) => console.log("Rated:", rating)} />
-                  </div>
+                  <>
+                    <div className="mt-2 border-t pt-2">
+                      <StarRating 
+                        onRate={(rating) => handleFeedback(message.id, rating)}
+                        initialRating={message.feedback?.rating}
+                      />
+                    </div>
+                    {showFeedback === message.id && (
+                      <div className="mt-2">
+                        <Textarea
+                          placeholder="Add your feedback comment here..."
+                          value={feedbackComment}
+                          onChange={(e) => setFeedbackComment(e.target.value)}
+                          className="min-h-[80px] mb-2"
+                        />
+                        <Button
+                          size="sm"
+                          onClick={() => submitFeedback(message.id)}
+                        >
+                          Submit Feedback
+                        </Button>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             </div>
@@ -138,7 +190,10 @@ export default function ChatPlayground() {
           {isLoading && (
             <div className="flex justify-start">
               <div className="bg-muted rounded-lg p-3">
-                <p>Thinking...</p>
+                <div className="flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <p>Searching Q&A Database...</p>
+                </div>
               </div>
             </div>
           )}
@@ -155,7 +210,6 @@ export default function ChatPlayground() {
           <Button 
             type="submit" 
             disabled={isLoading}
-            variant="default"
             className="px-6"
           >
             <Send className="h-4 w-4 mr-2" />
