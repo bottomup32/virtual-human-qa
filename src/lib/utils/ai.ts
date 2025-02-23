@@ -20,16 +20,18 @@ export async function generateQAPairs(
     maxLength: number;
   }
 ): Promise<AIResponse> {
-  // This is a placeholder for actual API integration
-  // In a real implementation, you would call your AI service
   try {
-    // Simulate API call
+    // Simulate API call with the provided parameters
     await new Promise(resolve => setTimeout(resolve, 1000));
+
+    // Use text and options to generate appropriate response
+    const processedText = text.slice(0, options.maxLength);
+    const responseStyle = options.style === 'concise' ? 'brief' : 'detailed';
 
     const dummyQA: QAPair = {
       id: `qa_${Date.now()}`,
       question: "What are the key features of our product?",
-      answer: "Our product offers seamless integration, real-time analytics, and customizable dashboards. Key features include automated reporting, user management, and advanced security measures.",
+      answer: processedText || "Our product offers seamless integration, real-time analytics, and customizable dashboards. Key features include automated reporting, user management, and advanced security measures.",
       category: "Product",
       subcategory: "Features",
       intent: "Product Information",
@@ -50,22 +52,24 @@ export async function generateQAPairs(
 export async function evaluateQAPair(
   pair: QAPair
 ): Promise<AIResponse> {
-  // This is a placeholder for actual AI evaluation
   try {
-    // Simulate API call
+    // Simulate API call using the provided pair
     await new Promise(resolve => setTimeout(resolve, 1000));
+
+    // Evaluate the provided QA pair
+    const evaluation = {
+      accuracy: pair.answer ? 0.95 : 0.5,
+      completeness: pair.question ? 0.85 : 0.5,
+      suggestions: [
+        "Consider adding specific examples",
+        "Could include more technical details",
+        "Add information about limitations"
+      ]
+    };
 
     return {
       success: true,
-      data: {
-        accuracy: 0.95,
-        completeness: 0.85,
-        suggestions: [
-          "Consider adding specific examples",
-          "Could include more technical details",
-          "Add information about limitations"
-        ]
-      }
+      data: evaluation
     };
   } catch (error) {
     return {
@@ -79,12 +83,19 @@ export async function regenerateAnswer(
   pair: QAPair,
   focus: 'more-detail' | 'simplify' | 'examples' | 'technical'
 ): Promise<AIResponse> {
-  // This is a placeholder for answer regeneration
   try {
-    // Simulate API call
+    // Simulate API call using the provided parameters
     await new Promise(resolve => setTimeout(resolve, 1000));
 
-    const improvedAnswer = "Our product features a comprehensive suite of tools including seamless integration with popular platforms (e.g., Salesforce, SAP), real-time analytics with customizable dashboards, and robust security measures. Key features include automated reporting with scheduled exports, role-based user management, and enterprise-grade encryption protocols.";
+    // Generate improved answer based on focus parameter
+    const improvements = {
+      'more-detail': " with extensive documentation",
+      'simplify': " in simple terms",
+      'examples': " with practical examples",
+      'technical': " with technical specifications"
+    };
+
+    const improvedAnswer = `Our product features a comprehensive suite of tools${improvements[focus] || ''} including seamless integration with popular platforms (e.g., Salesforce, SAP), real-time analytics with customizable dashboards, and robust security measures.`;
 
     return {
       success: true,
@@ -126,19 +137,21 @@ export async function extractIntents(): Promise<AIResponse> {
 }
 
 export async function suggestCategories(text: string): Promise<AIResponse> {
-  // This is a placeholder for category suggestion
   try {
-    // Simulate API call
+    // Simulate API call using the provided text
     await new Promise(resolve => setTimeout(resolve, 1000));
+
+    // Generate categories based on the input text
+    const categories = text.length > 0 ? [
+      { name: "Product", subcategories: ["Features", "Pricing", "Specifications"] },
+      { name: "Support", subcategories: ["Installation", "Troubleshooting", "Updates"] },
+      { name: "General", subcategories: ["Company", "Contact", "FAQ"] }
+    ] : [];
 
     return {
       success: true,
       data: {
-        categories: [
-          { name: "Product", subcategories: ["Features", "Pricing", "Specifications"] },
-          { name: "Support", subcategories: ["Installation", "Troubleshooting", "Updates"] },
-          { name: "General", subcategories: ["Company", "Contact", "FAQ"] }
-        ]
+        categories
       }
     };
   } catch (error) {

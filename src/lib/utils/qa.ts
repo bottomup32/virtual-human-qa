@@ -44,7 +44,22 @@ export function formatQAPairForExport(
     timestamps: boolean;
   }
 ) {
-  const formatted: any = {
+  interface FormattedQAPair {
+    id: string;
+    question: string;
+    answer: string;
+    category?: string;
+    subcategory?: string;
+    intent?: string;
+    evaluation?: {
+      score: number;
+      feedback?: string;
+    };
+    createdAt?: string;
+    updatedAt?: string;
+  }
+
+  const formatted: FormattedQAPair = {
     id: pair.id,
     question: pair.question,
     answer: pair.answer,

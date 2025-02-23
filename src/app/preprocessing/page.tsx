@@ -73,27 +73,6 @@ export default function PreprocessingPage() {
     }
   ]
 
-  const presetOptions = [
-    { id: 'basic', name: '기본 전처리', description: '공백 제거, 맞춤법 검사, 문장 분리' },
-    { id: 'qa', name: 'Q&A 변환', description: '텍스트를 질문-답변 형식으로 변환' },
-    { id: 'summary', name: '요약 생성', description: '긴 텍스트를 요약하여 핵심 포인트 추출' }
-  ]
-
-  const dummyChatMessages: ChatMessage[] = [
-    {
-      id: '1',
-      role: 'user',
-      content: 'Please remove all unnecessary whitespace and format the paragraphs.',
-      timestamp: new Date().toISOString()
-    },
-    {
-      id: '2',
-      role: 'assistant',
-      content: "I've cleaned up the whitespace and formatted the paragraphs. Would you like to see a preview?",
-      timestamp: new Date().toISOString()
-    }
-  ]
-
   const handleFileUpload = () => {
     // Dummy implementation for UI demonstration
     const newFiles = [...dummyFiles]

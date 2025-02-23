@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Mic, Square, Play, Volume2 } from "lucide-react"
+import { Mic, Square, Volume2 } from "lucide-react"
 
 export default function VoicePlayground() {
   const [isRecording, setIsRecording] = useState(false)

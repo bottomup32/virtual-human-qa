@@ -69,7 +69,8 @@ export async function processFile(file: File): Promise<{ content: string; error?
 export function extractTextFromPDF(pdfContent: ArrayBuffer): Promise<string> {
   // This is a placeholder for PDF text extraction
   // In a real implementation, you would use a library like pdf.js
-  return Promise.resolve('PDF text extraction not implemented');
+  const contentLength = pdfContent.byteLength;
+  return Promise.resolve(`PDF content length: ${contentLength} bytes. Text extraction not implemented yet.`);
 }
 
 export async function combineFiles(files: FileData[]): Promise<string> {
