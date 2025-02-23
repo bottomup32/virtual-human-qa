@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { FileText, MessageSquare, BarChart, Download } from "lucide-react"
+import { FileText, MessageSquare, BarChart, Download, PlayCircle } from "lucide-react"
 
 const navigation = [
   {
@@ -25,6 +25,11 @@ const navigation = [
     name: "Export",
     href: "/export",
     icon: Download
+  },
+  {
+    name: "Playground",
+    href: "/playground",
+    icon: PlayCircle
   }
 ]
 
