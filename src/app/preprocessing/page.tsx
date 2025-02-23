@@ -48,7 +48,6 @@ export default function PreprocessingPage() {
   const [files, setFiles] = useState<FileItem[]>([])
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
   const [userInput, setUserInput] = useState('')
-  const [selectedPreset, setSelectedPreset] = useState<string | null>(null)
 
   // Dummy data for demonstration
   const dummyFiles: FileItem[] = [

@@ -2,7 +2,12 @@ import { QAPair } from "@/lib/store";
 
 interface AIResponse {
   success: boolean;
-  data?: any;
+  data?: QAPair[] | {
+    accuracy?: number;
+    completeness?: number;
+    suggestions?: string[];
+    answer?: string;
+  };
   error?: string;
 }
 
@@ -96,7 +101,7 @@ export async function regenerateAnswer(
   }
 }
 
-export async function extractIntents(text: string): Promise<AIResponse> {
+export async function extractIntents(): Promise<AIResponse> {
   // This is a placeholder for intent extraction
   try {
     // Simulate API call

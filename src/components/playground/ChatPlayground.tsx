@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { StarRating } from "@/components/playground/StarRating"
-import { Volume2, StopCircle, Send, Mic, Loader2 } from "lucide-react"
+import { Volume2, StopCircle, Send, Loader2 } from "lucide-react"
 import { Textarea } from "@/components/ui/textarea"
 
 interface Message {
@@ -22,7 +22,6 @@ export default function ChatPlayground() {
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState("")
   const [isLoading, setIsLoading] = useState(false)
-  const [isPlaying, setIsPlaying] = useState(false)
   const [currentPlayingId, setCurrentPlayingId] = useState<string | null>(null)
   const [showFeedback, setShowFeedback] = useState<string | null>(null)
   const [feedbackComment, setFeedbackComment] = useState("")
